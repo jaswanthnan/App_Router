@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Recruitly - Next.js 14 App Router Demo
 
-## Getting Started
+A modern, high-performance Recruitment CRM shell demonstrating the advanced routing capabilities of the Next.js 14 App Router, styled beautifully with Tailwind CSS.
 
-First, run the development server:
+## 🚀 Advanced Routing Features Implemented
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. **Route Groups `(main)`** 
+   - Keeps URLs clean (e.g. `/dashboard` instead of `/main/dashboard`).
+   - Applies a shared layout (`Sidebar` and `Navbar`) exclusively to internal pages without affecting the root `/` landing page.
+
+2. **Intercepting Routes `(.)` & Parallel Routes `@modal`**
+   - **How it works:** Clicking on a candidate from the `/candidates` list *intercepts* the navigation and opens a sleek frosted-glass modal overlay using the `@modal` parallel slot.
+   - **Escape Hatch:** The modal includes a "View Full Profile" button that bypasses the interception and performs a hard navigation to the standalone page.
+   - **Fallback Handling:** A `default.tsx` file ensures that users don't hit a 404 when navigating to pages that don't trigger the modal.
+
+3. **Dynamic Routes `[id]`**
+   - Dedicated standalone pages for individual candidate profiles (`/candidates/[id]`).
+
+4. **Catch-all Routes `[...query]`**
+   - Infinite parameter nesting handled gracefully on the `/search` route. (e.g. `/search/react/developer/hyderabad`).
+
+5. **Global Error & Loading States**
+   - `loading.tsx`: Implements React Suspense. Noticeable when visiting `/candidates`, where an artificial 2-second delay simulates a database fetch.
+   - `error.tsx`: Implements React Error Boundaries. Can be tested by clicking the **"🚨 Simulate Crash"** button on the `/jobs` page.
+   - `not-found.tsx`: Clean, custom 404 fallback page.
+
+6. **Dynamic Client Components**
+   - A smart `Navbar` that uses the Next.js `usePathname()` hook to automatically detect the current route and display the correct page title.
+
+## 📂 Project Structure Overview
+
+```text
+src/
+├── app/
+│   ├── layout.tsx           # Global Root Layout
+│   ├── page.tsx             # Global Landing Page
+│   ├── globals.css          # Tailwind CSS Injection
+│   ├── loading.tsx          # Global Suspense boundary
+│   ├── error.tsx            # Global Error boundary
+│   ├── not-found.tsx        # Global 404 page
+│   │
+│   ├── (main)/              # Route Group
+│   │   ├── layout.tsx       # Sidebar & Navbar Wrapper
+│   │   ├── dashboard/       # Analytics dashboard
+│   │   ├── candidates/      # Candidate list & New forms
+│   │   │   ├── page.tsx     
+│   │   │   ├── new/         # Add new candidate page
+│   │   │   └── [id]/        # Standalone dynamic route
+│   │   ├── jobs/            # Job listings (Crash simulation)
+│   │   └── search/          
+│   │       └── [...query]/  # Catch-all search handler
+│   │
+│   └── @modal/              # Parallel Route Slot
+│       ├── default.tsx      # Fallback to prevent 404s
+│       └── (.)candidates/   # Intercepting Route
+│           └── [id]/        
+│               └── page.tsx # The Modal Component
+│
+├── components/
+│   ├── Navbar.tsx           # Dynamic Top Navigation
+│   ├── Sidebar.tsx          # Main Left Navigation
+│   └── Modal.tsx            # Reusable UI component
+│
+└── data/
+    └── candidates.ts        # Mock database
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ How to Test Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies: `npm install`
+2. Run the server: `npm run dev`
+3. Visit `http://localhost:3000`
