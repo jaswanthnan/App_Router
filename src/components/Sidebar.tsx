@@ -13,7 +13,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-64 min-h-screen bg-slate-900 text-slate-300 p-5 flex flex-col shadow-2xl z-10 relative">
+    <aside className="w-64 h-screen bg-slate-900 text-slate-300 p-5 flex flex-col shadow-2xl z-10 relative">
       <div className="flex items-center gap-3 mb-8 px-2 mt-2">
         <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold">R</div>
         <h2 className="text-2xl font-bold text-white tracking-tight">Recruitly</h2>
@@ -26,11 +26,10 @@ export default function Sidebar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
-                isActive 
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/20" 
-                  : "hover:bg-slate-800 hover:text-white"
-              }`}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${isActive
+                ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
+                : "hover:bg-slate-800 hover:text-white"
+                }`}
             >
               <span className="text-xl">{link.icon}</span>
               <span className="font-medium">{link.label}</span>
@@ -38,16 +37,6 @@ export default function Sidebar() {
           );
         })}
       </nav>
-      
-      <div className="mt-auto p-4 bg-slate-800 rounded-xl">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center">👤</div>
-          <div>
-            <p className="text-sm font-medium text-white">Admin User</p>
-            <p className="text-xs text-slate-400">admin@recruitly.com</p>
-          </div>
-        </div>
-      </div>
     </aside>
   );
 }
